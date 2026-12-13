@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cole Purbaugh · Electrical Engineer</title>
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta name="description" content="Cole Purbaugh, electrical engineer in Seattle: PCB design, firmware and rapid prototyping. Resume as a schematic sheet or a circuit board.">
 <meta property="og:title" content="Cole Purbaugh · Electrical Engineer">
 <meta property="og:description" content="PCB design, firmware and rapid prototyping. See the resume as a schematic or a circuit board.">
@@ -105,8 +107,8 @@ document.getElementById('pcb').innerHTML = `<div class="board">
   <div class="stack">${Object.entries(R.stack).map(([k, v]) => `<div><b>${e(k.toUpperCase())}</b>${v.map(x => `<span>${e(x)}</span>`).join('')}</div>`).join('')}</div>
   <div class="lbl">EDUCATION · VOLUNTEER</div>
   <div class="grid2">
-    <div class="panel edu" data-ref="E1"><span class="ref">EDU</span><ul>${R.education.map(d => `<li><b>${e(d.degree)}</b> · ${e(d.org)}<small>${e(d.from)}–${e(d.to)} · ${e(d.note)}</small></li>`).join('')}</ul></div>
-    <div class="panel vol" data-ref="VOL"><span class="ref">VOL</span><ul>${R.volunteer.map(v => `<li><b>${e(v.role)}</b> · ${e(v.org)}<small>${e(v.from)}–${e(v.to)}</small></li>`).join('')}</ul></div>
+    <article class="chip edu" data-ref="E1"><span class="ref">U9 · EDU</span><div class="body"><span class="pin1"></span><h3>Education</h3><ul>${R.education.map(d => `<li><b>${e(d.degree)}</b> · ${e(d.org)}<small>${e(d.from)}–${e(d.to)} · ${e(d.note)}</small></li>`).join('')}</ul></div></article>
+    <article class="chip vol" data-ref="VOL"><span class="ref">U10 · VOL</span><div class="body"><span class="pin1"></span><h3>Volunteer</h3><ul>${R.volunteer.map(v => `<li><b>${e(v.role)}</b> · ${e(v.org)}<small>${e(v.from)}–${e(v.to)}</small></li>`).join('')}</ul></div></article>
   </div>
   <div class="fab"><span>${e(R.name)} · ${e(R.email)}</span><span>Off the clock: ${e(R.interests.join(' · '))}</span><span>Made in Seattle · Lead-free</span></div>
 </div>`
