@@ -102,7 +102,7 @@ const leds = n => `<span class="bar">${[1, 2, 3].map(i => `<i class="${i <= n ? 
 document.getElementById('pcb').innerHTML = `<div class="board">
   <span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span>
   <header>
-    <div><h1>${e(R.name)}</h1><div class="rev">${e(R.title.toUpperCase())} · ${e(R.location.toUpperCase())} · REV ${e(R.version.replace('v', ''))}</div></div>
+    <div><h1>${e(R.name)}</h1><div class="rev"><span>${e(R.title.toUpperCase())}</span> · <span>${e(R.location.toUpperCase())}</span> · <span>REV ${e(R.version.replace('v', ''))}</span></div></div>
     <nav class="conn" aria-label="Contact"><a href="mailto:${e(R.email)}"><i></i>J1 EMAIL</a>${R.links.map((l, i) => `<a href="${e(l.url)}" target="_blank" rel="noopener"><i></i>J${i + 2} ${e(l.label.toUpperCase())}</a>`).join('')}<a href="#" onclick="print();return false"><i></i>J${R.links.length + 2} PDF</a></nav>
   </header>
   <p class="summary">${e(R.summary)}</p>
