@@ -39,11 +39,25 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #sch .sheetwrap img{display:block;width:100%;height:auto}
 #sch .mk{position:absolute;border-radius:3px;pointer-events:none;transition:background .2s,box-shadow .2s}
 #sch .mk.probe{background:#00008018;box-shadow:0 0 0 3px #000080}
-#sch .acts{max-width:1100px;margin:0 auto 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#sch .acts a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 13px ui-monospace,Consolas,monospace;color:#fff;background:#000080;border-radius:6px;padding:8px 14px}
-#sch .acts a.ghost{background:#fff;color:#000080;box-shadow:inset 0 0 0 1.5px #000080}
-#sch .acts span{font:12px ui-monospace,Consolas,monospace;color:#5d5a4e}
-@media (max-width:700px){#sch{padding:10px 0 30px}#sch .acts{padding:0 10px}}
+@media (max-width:700px){#sch{padding:10px 0 30px}}
+.topbar{padding:10px 16px;gap:14px}
+.topbar b{font-size:16px}
+.tabs{background:#111316;border-radius:10px;padding:4px;box-shadow:inset 0 0 0 1px #3d434a}
+.tabs button{padding:9px 18px;border-radius:7px;font:600 15px ui-monospace,Consolas,monospace;color:#c9ced3;gap:9px}
+.tabs button:hover{background:#2c3036;color:#fff}
+.tabs button[aria-pressed=true]{background:#d8b26a;color:#16181b;box-shadow:0 1px 0 #0006}
+.tabs button[aria-pressed=true] .ext{color:#5a4a26}
+.tabs svg{width:19px;height:19px;stroke-width:2}
+.docacts{display:flex;gap:10px;margin-left:auto}
+.docacts[hidden]{display:none}
+.docacts a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px ui-monospace,Consolas,monospace;color:#e8e8e8;padding:9px 16px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #6b727a}
+.docacts a:hover{box-shadow:inset 0 0 0 1.5px #e8e8e8;color:#fff}
+.docacts a.fill{background:#d8b26a;color:#16181b;box-shadow:none}
+.docacts a.fill:hover{background:#ecc983}
+.docacts svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sw button{width:28px;height:28px}
+.sw span{font-size:13px}
+@media (max-width:700px){.docacts{flex-wrap:wrap}.docacts a.fill{flex-basis:100%}.topbar{padding:8px 10px;gap:8px}.tabs{flex:1}.tabs button{flex:1;justify-content:center;padding:9px 10px}.docacts{width:100%;margin-left:0}.docacts a{flex:1;justify-content:center;padding:9px 8px}}
 .hint{font:12px ui-monospace,Consolas,monospace;color:#8b9198}
 @media (max-width:700px){.tabs .ext,.hint{display:none}.topbar b{display:none}.sw{margin-left:0;width:100%}}
 @media print{.topbar{display:none}}
@@ -57,6 +71,11 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
     <button type="button" data-view="pcb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>PCB<span class="ext">.PcbDoc</span></button>
   </div>
   <span class="hint">switching keeps your place</span>
+  <div class="docacts">
+    <a class="fill" href="cole_purbaugh_resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+    <a href="cole_purbaugh_resume_5.3.SchDoc" download title="The Altium Designer schematic this sheet was drawn in"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Altium .SchDoc</a>
+    <a href="cole_purbaugh_resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open full size</a>
+  </div>
   <div class="sw" hidden>
     <span>Board colour</span>
     <button type="button" data-mask="green" title="Green" style="background:#0e3b2c"></button>
@@ -75,12 +94,7 @@ const link = p => p.link ? `<a href="${e(p.link)}" target="_blank" rel="noopener
 const photo = (p, ph) => p.img ? `<img src="img/${p.img}" alt="${e(p.name)}">` : ph
 
 // ---- schematic: the real resume sheet ----
-document.getElementById('sch').innerHTML = `<div class="acts">
-    <a href="cole_purbaugh_resume.pdf" download>⤓ Download PDF</a>
-    <a class="ghost" href="cole_purbaugh_resume.pdf" target="_blank" rel="noopener">Open full size</a>
-    <span>cole_purbaugh_resume_5.3.SchDoc · Letter · Rev v5.3</span>
-  </div>
-  <div class="sheetwrap"><img src="resume-sheet.png" width="1683" height="2178" alt="Cole Purbaugh's resume, drawn as an electrical schematic: skills, volunteer work and projects on the left; jobs and schooling from 2023 back to 2008 on a timeline bus on the right; title block at the bottom.">
+document.getElementById('sch').innerHTML = `<div class="sheetwrap"><img src="resume-sheet.png" width="1683" height="2178" alt="Cole Purbaugh's resume, drawn as an electrical schematic: skills, volunteer work and projects on the left; jobs and schooling from 2023 back to 2008 on a timeline bus on the right; title block at the bottom.">
   <span class="mk" data-ref="SKL" style="left:5.47%;width:30.07%;top:5.19%;height:24.20%"></span><span class="mk" data-ref="VOL" style="left:5.47%;width:30.07%;top:32.97%;height:21.49%"></span><span class="mk" data-ref="U1" style="left:40.17%;width:51.99%;top:5.19%;height:6.29%"></span><span class="mk" data-ref="U2" style="left:40.17%;width:51.99%;top:13.31%;height:5.88%"></span><span class="mk" data-ref="U3" style="left:40.17%;width:51.99%;top:19.38%;height:6.43%"></span><span class="mk" data-ref="U4" style="left:40.17%;width:51.99%;top:27.64%;height:6.11%"></span><span class="mk" data-ref="U5" style="left:40.17%;width:51.99%;top:33.88%;height:6.15%"></span><span class="mk" data-ref="U6" style="left:40.17%;width:51.99%;top:40.17%;height:6.20%"></span><span class="mk" data-ref="U7" style="left:40.17%;width:51.99%;top:48.21%;height:6.24%"></span><span class="mk" data-ref="E1" style="left:40.17%;width:51.99%;top:56.29%;height:6.24%"></span><span class="mk" data-ref="U8" style="left:40.17%;width:51.99%;top:64.37%;height:6.15%"></span><span class="mk" data-ref="P2" style="left:5.47%;width:30.07%;top:61.07%;height:5.14%"></span><span class="mk" data-ref="P3" style="left:5.47%;width:30.07%;top:66.39%;height:5.23%"></span><span class="mk" data-ref="P4" style="left:5.47%;width:30.07%;top:71.76%;height:5.23%"></span><span class="mk" data-ref="P5" style="left:5.47%;width:30.07%;top:77.13%;height:5.23%"></span><span class="mk" data-ref="P6" style="left:5.47%;width:30.07%;top:82.51%;height:5.28%"></span><span class="mk" data-ref="P7" style="left:5.47%;width:30.07%;top:87.88%;height:5.23%"></span>
   </div>`
 
@@ -134,6 +148,7 @@ function show(view, mask, flash = true) {
   if (mask) views.pcb.dataset.mask = mask
   tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.view === current))
   swatches.hidden = current !== 'pcb'
+  document.querySelector('.docacts').hidden = current !== 'sch'
   document.querySelectorAll('.sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mask === views.pcb.dataset.mask))
   history.replaceState(null, '', '#' + current + (current === 'pcb' ? '-' + views.pcb.dataset.mask : ''))
   if (a) {
