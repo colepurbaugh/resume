@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cole Purbaugh · Electrical Engineer</title>
+<meta name="description" content="Cole Purbaugh, electrical engineer in Seattle: PCB design, firmware and rapid prototyping. Resume as a schematic sheet or a circuit board.">
+<meta property="og:title" content="Cole Purbaugh · Electrical Engineer">
+<meta property="og:description" content="PCB design, firmware and rapid prototyping. See the resume as a schematic or a circuit board.">
+<meta property="og:image" content="https://colepurbaugh.github.io/resume/resume-sheet.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pcb.css">
+<style>
+html{scroll-behavior:auto}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#24272b;color:#e8e8e8;box-shadow:0 1px 0 #000,0 6px 18px #0005}
+.topbar b{font:600 14px ui-monospace,Consolas,monospace;letter-spacing:.04em;margin-right:6px}
+.tabs{display:flex;gap:2px;background:#16181b;border-radius:8px;padding:3px}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:6px;font:13px ui-monospace,Consolas,monospace;color:#b9bec4}
+.tabs button:hover{color:#fff}
+.tabs button[aria-pressed=true]{background:#3a3f46;color:#fff}
+.tabs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs .ext{color:#7f868e}
+.sw{display:flex;align-items:center;gap:6px;margin-left:auto}
+.sw[hidden]{display:none}
+.sw span{font:12px ui-monospace,Consolas,monospace;color:#9aa1a8;margin-right:2px}
+.sw button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px #24272b,0 0 0 3px #555;position:relative}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #24272b,0 0 0 4px #e8e8e8}
+
+.sw button:hover::after{content:attr(title);position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#000;color:#fff;font:11px ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:4px}
+.sw button:last-child:hover::after{left:auto;right:0;transform:none}
+.view{transition:opacity .18s}
+.view[hidden]{display:none}
+.view.fading{opacity:0}
+#sch{min-height:100vh;background:#d9d4c4;padding:20px 16px 40px}
+#sch .sheetwrap{position:relative;max-width:1100px;margin:0 auto;box-shadow:0 10px 30px #0003;background:#fff}
+#sch .sheetwrap img{display:block;width:100%;height:auto}
+#sch .mk{position:absolute;border-radius:3px;pointer-events:none;transition:background .2s,box-shadow .2s}
+#sch .mk.probe{background:#00008018;box-shadow:0 0 0 3px #000080}
+#sch .acts{max-width:1100px;margin:0 auto 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#sch .acts a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 13px ui-monospace,Consolas,monospace;color:#fff;background:#000080;border-radius:6px;padding:8px 14px}
+#sch .acts a.ghost{background:#fff;color:#000080;box-shadow:inset 0 0 0 1.5px #000080}
+#sch .acts span{font:12px ui-monospace,Consolas,monospace;color:#5d5a4e}
+@media (max-width:700px){#sch{padding:10px 0 30px}#sch .acts{padding:0 10px}}
+.hint{font:12px ui-monospace,Consolas,monospace;color:#8b9198}
+@media (max-width:700px){.tabs .ext,.hint{display:none}.topbar b{display:none}.sw{margin-left:0;width:100%}}
+@media print{.topbar{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>CP</b>
+  <div class="tabs" role="group" aria-label="View">
+    <button type="button" data-view="sch"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Schematic<span class="ext">.SchDoc</span></button>
+    <button type="button" data-view="pcb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>PCB<span class="ext">.PcbDoc</span></button>
+  </div>
+  <span class="hint">switching keeps your place</span>
+  <div class="sw" hidden>
+    <span>Board colour</span>
+    <button type="button" data-mask="green" title="Green" style="background:#0e3b2c"></button>
+    <button type="button" data-mask="purple" title="Purple, gold pads" style="background:#3a1f5d"></button>
+    <button type="button" data-mask="black" title="Matte black" style="background:#121212"></button>
+    <button type="button" data-mask="blue" title="Blue, silver pads" style="background:#0d2f57"></button>
+    <button type="button" data-mask="layers" title="Layer view" style="background:conic-gradient(#e0201c 0 33%,#ffff00 0 66%,#b8b8b8 0)"></button>
+  </div>
+</div>
+<div class="view" id="sch"></div>
+<div class="view" id="pcb" data-mask="green" hidden></div>
+<script src="data.js"></script>
+<script>
+const R = window.R, e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const link = p => p.link ? `<a href="${e(p.link)}" target="_blank" rel="noopener">${e(p.linkLabel ? p.linkLabel + ' ›' : p.link.replace(/^https?:\/\//, ''))}</a>` : ''
+const photo = (p, ph) => p.img ? `<img src="img/${p.img}" alt="${e(p.name)}">` : ph
+
+// ---- schematic: the real resume sheet ----
+document.getElementById('sch').innerHTML = `<div class="acts">
+    <a href="cole_purbaugh_resume.pdf" download>⤓ Download PDF</a>
+    <a class="ghost" href="cole_purbaugh_resume.pdf" target="_blank" rel="noopener">Open full size</a>
+    <span>cole_purbaugh_resume_5.3.SchDoc · Letter · Rev v5.3</span>
+  </div>
+  <div class="sheetwrap"><img src="resume-sheet.png" width="1683" height="2178" alt="Cole Purbaugh's resume, drawn as an electrical schematic: skills, volunteer work and projects on the left; jobs and schooling from 2023 back to 2008 on a timeline bus on the right; title block at the bottom.">
+  <span class="mk" data-ref="SKL" style="left:5.47%;width:30.07%;top:5.19%;height:24.20%"></span><span class="mk" data-ref="VOL" style="left:5.47%;width:30.07%;top:32.97%;height:21.49%"></span><span class="mk" data-ref="U1" style="left:40.17%;width:51.99%;top:5.19%;height:6.29%"></span><span class="mk" data-ref="U2" style="left:40.17%;width:51.99%;top:13.31%;height:5.88%"></span><span class="mk" data-ref="U3" style="left:40.17%;width:51.99%;top:19.38%;height:6.43%"></span><span class="mk" data-ref="U4" style="left:40.17%;width:51.99%;top:27.64%;height:6.11%"></span><span class="mk" data-ref="U5" style="left:40.17%;width:51.99%;top:33.88%;height:6.15%"></span><span class="mk" data-ref="U6" style="left:40.17%;width:51.99%;top:40.17%;height:6.20%"></span><span class="mk" data-ref="U7" style="left:40.17%;width:51.99%;top:48.21%;height:6.24%"></span><span class="mk" data-ref="E1" style="left:40.17%;width:51.99%;top:56.29%;height:6.24%"></span><span class="mk" data-ref="U8" style="left:40.17%;width:51.99%;top:64.37%;height:6.15%"></span><span class="mk" data-ref="P2" style="left:5.47%;width:30.07%;top:61.07%;height:5.14%"></span><span class="mk" data-ref="P3" style="left:5.47%;width:30.07%;top:66.39%;height:5.23%"></span><span class="mk" data-ref="P4" style="left:5.47%;width:30.07%;top:71.76%;height:5.23%"></span><span class="mk" data-ref="P5" style="left:5.47%;width:30.07%;top:77.13%;height:5.23%"></span><span class="mk" data-ref="P6" style="left:5.47%;width:30.07%;top:82.51%;height:5.28%"></span><span class="mk" data-ref="P7" style="left:5.47%;width:30.07%;top:87.88%;height:5.23%"></span>
+  </div>`
+
+// ---- board ----
+const leds = n => `<span class="bar">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`
+document.getElementById('pcb').innerHTML = `<div class="board">
+  <span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span>
+  <header>
+    <div><h1>${e(R.name)}</h1><div class="rev">${e(R.title.toUpperCase())} · ${e(R.location.toUpperCase())} · REV ${e(R.version.replace('v', ''))}</div></div>
+    <nav class="conn" aria-label="Contact"><a href="mailto:${e(R.email)}"><i></i>J1 EMAIL</a>${R.links.map((l, i) => `<a href="${e(l.url)}" target="_blank" rel="noopener"><i></i>J${i + 2} ${e(l.label.toUpperCase())}</a>`).join('')}<a href="#" onclick="print();return false"><i></i>J${R.links.length + 2} PDF</a></nav>
+  </header>
+  <p class="summary">${e(R.summary)}</p>
+  <div class="lbl">EXPERIENCE</div>
+  <div class="trace">${R.jobs.map((j, i) => `<article class="chip" data-ref="U${i + 1}"><span class="via"></span><span class="stub"></span><span class="yr">${j.year}</span><span class="ref">U${i + 1}</span>
+    <div class="body"><span class="pin1"></span><h3>${e(j.org)}</h3><div class="role">${e(j.role)} · ${e(j.from)} – ${e(j.to)} · ${e(j.place)}</div>${j.via ? `<div class="via-t">${e(j.via)}</div>` : ''}<ul>${j.points.map(p => `<li>${e(p)}</li>`).join('')}</ul></div></article>`).join('')}</div>
+  <div class="lbl">PROJECTS</div>
+  <div class="daughter">${R.projects.map((p, i) => `<div class="db${p.feature ? ' feature' : ''}" data-ref="P${i + 1}">${photo(p, '<div class="ph">PHOTO TO COME</div>')}<div class="t">${p.feature ? '<span class="tag">CURRENT PROJECT</span>' : ''}<h4><span>${e(p.name)}</span><span>${p.year}</span></h4><ul>${p.points.map(x => `<li>${e(x)}</li>`).join('')}</ul>${link(p)}</div></div>`).join('')}</div>
+  <div class="lbl">SKILLS</div>
+  <div class="grid2">
+    <div class="panel leds" data-ref="SKL"><span class="ref">D1–D30</span><ul>${R.skills.map(([s, n]) => `<li>${leds(n)}<span>${e(s)}</span></li>`).join('')}</ul></div>
+    <div class="panel" data-ref="BOM"><span class="ref">BOM · ON THE BENCH</span><table class="bom"><thead><tr><th>#</th><th>Instrument</th></tr></thead><tbody>${R.bench.map((b, i) => `<tr><td>${i + 1}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+  <div class="lbl">STACK</div>
+  <div class="stack">${Object.entries(R.stack).map(([k, v]) => `<div><b>${e(k.toUpperCase())}</b>${v.map(x => `<span>${e(x)}</span>`).join('')}</div>`).join('')}</div>
+  <div class="lbl">EDUCATION · VOLUNTEER</div>
+  <div class="grid2">
+    <div class="panel edu" data-ref="E1"><span class="ref">EDU</span><ul>${R.education.map(d => `<li><b>${e(d.degree)}</b> · ${e(d.org)}<small>${e(d.from)}–${e(d.to)} · ${e(d.note)}</small></li>`).join('')}</ul></div>
+    <div class="panel vol" data-ref="VOL"><span class="ref">VOL</span><ul>${R.volunteer.map(v => `<li><b>${e(v.role)}</b> · ${e(v.org)}<small>${e(v.from)}–${e(v.to)}</small></li>`).join('')}</ul></div>
+  </div>
+  <div class="fab"><span>${e(R.name)} · ${e(R.email)}</span><span>Off the clock: ${e(R.interests.join(' · '))}</span><span>Made in Seattle · Lead-free</span></div>
+</div>`
+
+// ---- switching, keeping your place ----
+const views = { sch: document.getElementById('sch'), pcb: document.getElementById('pcb') }
+const tabs = [...document.querySelectorAll('.tabs button')]
+const swatches = document.querySelector('.sw')
+let current = 'sch'
+function anchor() {
+  const barH = document.querySelector(".topbar").offsetHeight
+  const parts = [...views[current].querySelectorAll('[data-ref]')]
+  const vis = parts.map(el => ({ el, top: el.getBoundingClientRect().top })).filter(p => p.top >= barH - 40 && p.top < innerHeight).sort((a, b) => (/^[UEP]/.test(a.el.dataset.ref) ? 0 : 1) - (/^[UEP]/.test(b.el.dataset.ref) ? 0 : 1) || a.top - b.top)[0]
+  return vis && vis.top < innerHeight ? { ref: vis.el.dataset.ref, top: vis.top } : null
+}
+function show(view, mask, flash = true) {
+  const a = view !== current ? anchor() : null
+  if (view !== current) {
+    views[current].hidden = true
+    views[view].hidden = false
+    current = view
+  }
+  if (mask) views.pcb.dataset.mask = mask
+  tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.view === current))
+  swatches.hidden = current !== 'pcb'
+  document.querySelectorAll('.sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mask === views.pcb.dataset.mask))
+  history.replaceState(null, '', '#' + current + (current === 'pcb' ? '-' + views.pcb.dataset.mask : ''))
+  if (a) {
+    const twin = views[current].querySelector(`[data-ref="${a.ref}"]`)
+    if (twin) {
+      scrollTo(0, scrollY + twin.getBoundingClientRect().top - a.top)
+      if (flash) { twin.classList.add('probe'); setTimeout(() => twin.classList.remove('probe'), 1400) }
+    }
+  }
+}
+tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)))
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => show('pcb', b.dataset.mask)))
+addEventListener("keydown", ev => { if (ev.key === ' ' && ev.ctrlKey) { ev.preventDefault(); show(current === 'sch' ? 'pcb' : 'sch') } })
+const m = location.hash.match(/^#(sch|pcb)(?:-(\w+))?/)
+show(m ? m[1] : 'sch', m && m[2], false)
+addEventListener('hashchange', () => { const h = location.hash.match(/^#(sch|pcb)(?:-(\w+))?/); if (h) show(h[1], h[2], false) })
+</script>
+</body>
+</html>
