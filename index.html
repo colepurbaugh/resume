@@ -100,8 +100,8 @@ document.getElementById('pcb').innerHTML = `<div class="board">
   <div class="daughter">${R.projects.map((p, i) => `<div class="db${p.feature ? ' feature' : ''}" data-ref="P${i + 1}">${photo(p, '<div class="ph">PHOTO TO COME</div>')}<div class="t">${p.feature ? '<span class="tag">CURRENT PROJECT</span>' : ''}<h4><span>${e(p.name)}</span><span>${p.year}</span></h4><ul>${p.points.map(x => `<li>${e(x)}</li>`).join('')}</ul>${link(p)}</div></div>`).join('')}</div>
   <div class="lbl">SKILLS</div>
   <div class="grid2">
-    <div class="panel leds" data-ref="SKL"><span class="ref">D1–D30</span><ul>${R.skills.map(([s, n]) => `<li>${leds(n)}<span>${e(s)}</span></li>`).join('')}</ul></div>
-    <div class="panel" data-ref="BOM"><span class="ref">BOM · ON THE BENCH</span><table class="bom"><thead><tr><th>#</th><th>Instrument</th></tr></thead><tbody>${R.bench.map((b, i) => `<tr><td>${i + 1}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
+    <article class="chip leds" data-ref="SKL"><span class="ref">U11 · D1–D30</span><div class="body"><span class="pin1"></span><h3>Skills</h3><ul>${R.skills.map(([s, n]) => `<li>${leds(n)}<span>${e(s)}</span></li>`).join('')}</ul></div></article>
+    <article class="chip bench" data-ref="BOM"><span class="ref">U12 · BOM</span><div class="body"><span class="pin1"></span><h3>On the bench</h3><table class="bom"><thead><tr><th>#</th><th>Instrument</th></tr></thead><tbody>${R.bench.map((b, i) => `<tr><td>${i + 1}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div></article>
   </div>
   <div class="lbl">STACK</div>
   <div class="stack">${Object.entries(R.stack).map(([k, v]) => `<div><b>${e(k.toUpperCase())}</b>${v.map(x => `<span>${e(x)}</span>`).join('')}</div>`).join('')}</div>

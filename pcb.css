@@ -111,3 +111,12 @@
 #pcb .chip.edu li,#pcb .chip.vol li{margin:0 0 10px}
 #pcb .chip.edu b,#pcb .chip.vol b{color:var(--chiptext)}
 #pcb .chip.edu small,#pcb .chip.vol small{display:block;color:var(--chipdim);font:12px var(--mono)}
+
+/* Skills and bench chips: the chip's own colours inside. */
+#pcb .chip.leds ul{margin-top:10px;color:var(--chipul)}
+#pcb .chip.leds .bar i:not(.on){background:#2a2d2c;border-color:#3a3d3c}
+#pcb .chip.bench .bom{margin-top:10px;color:var(--chiptext)}
+#pcb .chip.bench .bom th{color:var(--chipdim);border-color:#3a3d3c}
+#pcb .chip.bench .bom td{border-color:#333}
+#pcb .chip.bench .bom td:first-child{color:var(--chipdim);width:2.5em}
+#pcb[data-mask=layers] .chip.leds .bar i:not(.on){background:#111;border-color:var(--line)}
