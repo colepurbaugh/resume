@@ -10,10 +10,9 @@
 #pcb header{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin:0 0 24px;padding:0 16px}
 #pcb h1{font:700 46px/1 var(--mono);margin:0;letter-spacing:.02em;text-transform:uppercase}
 #pcb .rev{font:12px var(--mono);color:var(--dim);margin-top:8px}
-#pcb .conn{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-#pcb .conn a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font:11px var(--mono);color:var(--silk);letter-spacing:.05em}
-#pcb .conn a i{display:block;width:54px;height:20px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--pad) 0 6px,transparent 6px 10px);outline:1.5px solid var(--silk);outline-offset:3px}
-#pcb .conn a:hover i{background:repeating-linear-gradient(90deg,var(--cu2) 0 6px,transparent 6px 10px)}
+#pcb .conn{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+#pcb .conn a{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;text-decoration:none;font:11px var(--mono);color:var(--silk);letter-spacing:.05em}
+#pcb .conn a i{display:block;width:56px;height:20px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--pad) 0 6px,transparent 6px 10px);outline:1.5px solid var(--silk);outline-offset:3px}
 #pcb .summary{margin:0 16px 30px;max-width:760px;color:var(--text);font-size:16px}
 #pcb .lbl{font:700 13px var(--mono);letter-spacing:.14em;color:var(--silk);margin:38px 16px 12px;display:flex;align-items:center;gap:10px}
 #pcb .lbl::before{content:"";width:12px;height:12px;border:1.5px solid var(--silk)}
@@ -33,8 +32,6 @@
 #pcb .chip .role{font:13px var(--mono);color:var(--chipdim)}
 #pcb .chip .via-t{font:11.5px var(--mono);color:var(--cu2)}
 #pcb .chip ul{margin:8px 0 0;padding-left:18px;color:var(--chipul);font-size:14px}
-#pcb .chip:hover .body,#pcb .chip.probe .body{outline:2px solid var(--cu2)}
-#pcb .chip:hover .via{box-shadow:inset 0 0 0 6px var(--cu2),inset 0 0 0 11px var(--bg)}
 #pcb .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 16px 0}
 #pcb .panel{border:1.5px solid var(--silk);border-radius:6px;padding:16px 18px;position:relative}
 #pcb .panel .ref{right:auto;left:10px}
@@ -65,9 +62,11 @@
 #pcb .fab{margin:36px 16px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:11px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:820px){
   #pcb .board{margin:0;border-radius:0;padding:38px 14px 30px}
-  #pcb .hole{display:none}
+  #pcb .hole{width:16px;height:16px;box-shadow:0 0 0 4px var(--pad),0 0 0 5px #0006}
+  #pcb .hole.tl{top:9px;left:9px}#pcb .hole.tr{top:9px;right:9px}#pcb .hole.bl{bottom:9px;left:9px}#pcb .hole.br{bottom:9px;right:9px}
   #pcb header{grid-template-columns:1fr}
-  #pcb .conn{justify-content:flex-start}
+  #pcb .conn{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  #pcb .conn a{width:auto;font-size:10px;letter-spacing:.02em;white-space:nowrap}
   #pcb h1{font-size:32px}
   #pcb .grid2{grid-template-columns:1fr}
   #pcb .trace{padding-left:46px;margin-left:4px}
@@ -84,10 +83,8 @@
 #pcb[data-mask=layers] .body{outline:1.5px solid var(--silk);box-shadow:none}
 #pcb[data-mask=layers] .db{background:transparent;border-color:var(--silk)}
 #pcb[data-mask=layers] .db img{filter:grayscale(1) contrast(1.1) brightness(.85)}
-#pcb[data-mask=layers] .db:hover img{filter:none}
 #pcb[data-mask=layers] .panel{border-color:var(--silk)}
 #pcb[data-mask=layers] .bar i:not(.on){background:#111}
-#pcb .db.probe{outline:2px solid var(--cu2)}
 
 /* No trace or vias down the side: the chips fill the board's width. */
 #pcb .trace,#pcb .trace{padding:0;margin:0 16px}
@@ -126,3 +123,7 @@
 #pcb .lbl::before{display:none}
 #pcb .lbl::after{height:2px;background:var(--silk);border-radius:1px}
 @media (max-width:820px){#pcb .lbl{font-size:15px}}
+
+/* Nothing lights up when tapped or clicked. */
+#pcb *,#sch *{-webkit-tap-highlight-color:transparent}
+#pcb :focus:not(:focus-visible),#sch :focus:not(:focus-visible){outline:none}

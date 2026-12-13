@@ -38,7 +38,6 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #sch .sheetwrap{position:relative;max-width:1100px;margin:0 auto;box-shadow:0 10px 30px #0003;background:#fff}
 #sch .sheetwrap img{display:block;width:100%;height:auto}
 #sch .mk{position:absolute;border-radius:3px;pointer-events:none;transition:background .2s,box-shadow .2s}
-#sch .mk.probe{background:#00008018;box-shadow:0 0 0 3px #000080}
 @media (max-width:700px){#sch{padding:10px 0 30px}}
 .topbar{padding:10px 16px;gap:14px}
 .topbar b{font-size:16px}
@@ -138,7 +137,7 @@ function anchor() {
   const vis = parts.map(el => ({ el, top: el.getBoundingClientRect().top })).filter(p => p.top >= barH - 40 && p.top < innerHeight).sort((a, b) => (/^[UEP]/.test(a.el.dataset.ref) ? 0 : 1) - (/^[UEP]/.test(b.el.dataset.ref) ? 0 : 1) || a.top - b.top)[0]
   return vis && vis.top < innerHeight ? { ref: vis.el.dataset.ref, top: vis.top } : null
 }
-function show(view, mask, flash = true) {
+function show(view, mask) {
   const a = view !== current ? anchor() : null
   if (view !== current) {
     views[current].hidden = true
@@ -155,7 +154,6 @@ function show(view, mask, flash = true) {
     const twin = views[current].querySelector(`[data-ref="${a.ref}"]`)
     if (twin) {
       scrollTo(0, scrollY + twin.getBoundingClientRect().top - a.top)
-      if (flash) { twin.classList.add('probe'); setTimeout(() => twin.classList.remove('probe'), 1400) }
     }
   }
 }
@@ -163,8 +161,8 @@ tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)))
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => show('pcb', b.dataset.mask)))
 addEventListener("keydown", ev => { if (ev.key === ' ' && ev.ctrlKey) { ev.preventDefault(); show(current === 'sch' ? 'pcb' : 'sch') } })
 const m = location.hash.match(/^#(sch|pcb)(?:-(\w+))?/)
-show(m ? m[1] : 'sch', m && m[2], false)
-addEventListener('hashchange', () => { const h = location.hash.match(/^#(sch|pcb)(?:-(\w+))?/); if (h) show(h[1], h[2], false) })
+show(m ? m[1] : 'sch', m && m[2])
+addEventListener('hashchange', () => { const h = location.hash.match(/^#(sch|pcb)(?:-(\w+))?/); if (h) show(h[1], h[2]) })
 </script>
 </body>
 </html>
